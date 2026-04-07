@@ -109,13 +109,41 @@ ls    # all files are back
 
 ## Part 11: Full Workflow Practice
 
-Repeat the full workflow with a new repo called `bash-installer`:
+Redo the entire workflow from scratch with a repo called `bash-installer`:
 
-1. Create repo directory, `git init`, add a README on main
-2. Create a `feature-install` branch, add a script, commit
-3. Merge back to main, push to GitHub
+```bash
+# setup
+mkdir bash-installer
+cd bash-installer
+git init
 
-Same steps as before, just with a different project name.
+# add README on main
+echo "# Bash Installer" > README.md
+git add README.md
+git commit -m "Add README"
+
+# create feature branch and add a script
+git checkout -b feature-install
+cat > setup.sh << 'EOF'
+#!/bin/bash
+echo "Running setup..."
+sudo apt-get update -y
+sudo apt-get install -y git curl wget
+echo "Done!"
+EOF
+chmod +x setup.sh
+git add setup.sh
+git commit -m "Add setup script"
+
+# merge back to main
+git checkout main
+git merge feature-install
+git branch -d feature-install
+
+# push to GitHub (create repo on GitHub first, no README)
+git remote add origin https://github.com/username/bash-installer.git
+git push -u origin main
+```
 
 ## Reflection Questions
 
