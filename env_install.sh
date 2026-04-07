@@ -131,7 +131,7 @@ setup_python() {
         py_version=$(python3 --version 2>&1)
         print_success "Python3 already installed: $py_version"
         log "Python3 found: $py_version"
-        print_verbose "Path: $(which python3)"
+        print_verbose "Path: $(command -v python3)"
     else
         print_warn "Python3 not found, installing..."
         log "Python3 not found, attempting install"
@@ -377,10 +377,12 @@ main() {
         exit 0
     fi
 
+    # check brew first on macOS since setup_python needs it
+    macos_health_check
+
     setup_python
     setup_pip
     setup_jupyter
-    macos_health_check
 
     print_header "All Done!"
     print_success "Dev environment is set up and ready to go"

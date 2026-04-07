@@ -45,7 +45,7 @@ There are now 2 commits in the history.
 
 ## Part 5: Exploration
 
-- `git diff` shows line-by-line changes between the working directory and the last commit (unstaged changes only). Lines in red were removed, lines in green were added.
+- `git diff` shows line-by-line changes between the working directory and the staging area (i.e. unstaged changes only). Lines in red were removed, lines in green were added.
 - `git log --oneline` gives a compact view of the commit history — one line per commit with an abbreviated hash and the commit message.
 
 ## Part 6: Branches
